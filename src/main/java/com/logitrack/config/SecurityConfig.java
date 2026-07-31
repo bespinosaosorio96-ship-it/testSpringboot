@@ -81,6 +81,15 @@ public class SecurityConfig {
                                                 "/css/**",
                                                 "/js/**"
                                         ).permitAll()
+                                        .requestMatchers(
+                                                "/api/reportes/resumen",
+                                                "/api/reportes/movimientos",
+                                                "/api/reportes/auditorias"
+                                        ).hasRole("ADMIN")
+                                        .requestMatchers(
+                                                "/api/reportes/mis-movimientos",
+                                                "/api/reportes/mis-acciones"
+                                        ).hasRole("EMPLEADO")
                                         .anyRequest().authenticated()
                                 )
                                 .addFilterBefore(

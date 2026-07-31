@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Reportes</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="bodegas.html">Bodegas</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="movimientos.html">Movimientos</a></li>
+                <li><a href="auditoria.html">Auditoría</a></li>
+                <li><a href="usuarios.html">Usuarios</a></li>
+                <li><a href="reportes.html">Reportes</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div id="reportes-container">
+            <h2>Generar Reportes</h2>
+            <div class="form-container">
+                <h3>Reporte de Movimientos</h3>
+                <form id="movimientos-form">
+                    <label for="mov-bodega-id">ID de Bodega:</label>
+                    <input type="number" id="mov-bodega-id" name="bodegaId">
+                    <label for="mov-producto-id">ID de Producto:</label>
+                    <input type="number" id="mov-producto-id" name="productoId">
+                    <label for="mov-tipo">Tipo de Movimiento:</label>
+                    <select id="mov-tipo" name="tipoMovimiento">
+                        <option value="">Todos</option>
+                        <option value="ENTRADA">Entrada</option>
+                        <option value="SALIDA">Salida</option>
+                        <option value="TRANSFERENCIA">Transferencia</option>
+                    </select>
+                    <label for="mov-fecha-inicio">Fecha de Inicio:</label>
+                    <input type="date" id="mov-fecha-inicio" name="fechaInicio">
+                    <label for="mov-fecha-fin">Fecha de Fin:</label>
+                    <input type="date" id="mov-fecha-fin" name="fechaFin">
+                    <button type="submit">Generar</button>
+                </form>
+                <div id="movimientos-reporte">
+                    <h4>Resultados del Reporte de Movimientos</h4>
+                    <table id="movimientos-reporte-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Fecha</th>
+                                <th>Tipo</th>
+                                <th>Responsable</th>
+                                <th>Bodega Origen</th>
+                                <th>Bodega Destino</th>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="form-container">
+                <h3>Reporte de Auditoría</h3>
+                <form id="auditorias-form">
+                    <label for="aud-producto">Producto:</label>
+                    <input type="text" id="aud-producto" name="producto">
+                    <label for="aud-fecha-inicio">Fecha de Inicio:</label>
+                    <input type="date" id="aud-fecha-inicio" name="fechaInicio">
+                    <label for="aud-fecha-fin">Fecha de Fin:</label>
+                    <input type="date" id="aud-fecha-fin" name="fechaFin">
+                    <label for="aud-campo">Campo Modificado:</label>
+                    <input type="text" id="aud-campo" name="campoModificado">
+                    <button type="submit">Generar</button>
+                </form>
+                <div id="auditorias-reporte">
+                    <h4>Resultados del Reporte de Auditoría</h4>
+                    <table id="auditorias-reporte-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tipo Operación</th>
+                                <th>Fecha y Hora</th>
+                                <th>Usuario</th>
+                                <th>Entidad Afectada</th>
+                                <th>ID Entidad</th>
+                                <th>Campo Modificado</th>
+                                <th>Valores Anteriores</th>
+                                <th>Valores Nuevos</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/reportes.js"></script>
+</body>
+</html>
